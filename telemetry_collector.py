@@ -54,7 +54,9 @@ COLUMNS = [
     "gps_altitude_m",
     "gps_alt_ellipsoid_m",
     "gps_fix_type",
-    # True when fix_type >= GPS_FIX_TYPE_2D_FIX (2); False for NO_GPS (0) / NO_FIX (1).
+    # Raw MAVLink fix-presence flag: True when fix_type >= GPS_FIX_TYPE_2D_FIX (2);
+    # False for NO_GPS (0) / NO_FIX (1). This does NOT imply 3D navigation usability
+    # (fix_type >= 3), GPS sensor health, or PX4 EKF2 GNSS fusion acceptance.
     # Raw coordinates remain preserved even when gps_position_valid is False.
     "gps_position_valid",
     "satellites_visible",
@@ -145,11 +147,13 @@ GPS_FIX_TYPE_2D_FIX = mavutil.mavlink.GPS_FIX_TYPE_2D_FIX
 
 
 def is_gps_position_valid(fix_type):
-    """Return True if GPS fix_type indicates at least a 2D fix (>= GPS_FIX_TYPE_2D_FIX).
+    """Return True if raw MAVLink fix_type >= GPS_FIX_TYPE_2D_FIX (2).
 
     MAVLink GPS_FIX_TYPE values:
       0 = NO_GPS, 1 = NO_FIX -> False (zero-initialized coords are not valid fixes)
-      2 = 2D_FIX, 3 = 3D_FIX, 4..8 = DGPS/RTK/STATIC/PPP -> True
+      2 = 2D_FIX -> True here solely as raw fix presence for schema/field applicability
+                    (NOT sufficient for 3D navigation usability or PX4 EKF2 fusion)
+      3 = 3D_FIX, 4..8 = DGPS/RTK/STATIC/PPP -> True (3D or better fix)
     """
     return fix_type is not None and fix_type >= GPS_FIX_TYPE_2D_FIX
 
