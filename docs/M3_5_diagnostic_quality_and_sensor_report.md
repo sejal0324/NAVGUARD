@@ -1,13 +1,13 @@
 # NAVGUARD M3.5 — Diagnostic Dataset Quality and Sensor Availability Report
 
-- **Target Dataset:** [`data/telemetry_m2_1.csv`](file:///home/sejal/NAVGUARD/data/telemetry_m2_1.csv)
+- **Target Dataset:** [`data/telemetry_m2_1.csv`](../data/telemetry_m2_1.csv)
 - **File Size:** `21,764,962` bytes (~20.76 MiB / 21.8 MB decimal)
 - **SHA-256:** `722caa1e3e6b027e4ec439c64400bda034df31f0e83b018852d3cddab62ab69`
 - **Assessment Tools Used (Read-Only):**
-  - M3.1 `load_telemetry_csv()` ([loader.py](file:///home/sejal/NAVGUARD/telemetry_analysis/loader.py))
-  - M3.2 `analyze_telemetry_quality()` ([quality_analyzer.py](file:///home/sejal/NAVGUARD/telemetry_analysis/quality_analyzer.py))
-  - M3.3.3 `extract_gps_consistency_features()` ([navigation_features.py](file:///home/sejal/NAVGUARD/telemetry_analysis/navigation_features.py))
-  - M3.4.1 `detect_navigation_anomalies()` ([anomaly_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/anomaly_detector.py))
+  - M3.1 `load_telemetry_csv()` ([loader.py](../telemetry_analysis/loader.py))
+  - M3.2 `analyze_telemetry_quality()` ([quality_analyzer.py](../telemetry_analysis/quality_analyzer.py))
+  - M3.3.3 `extract_gps_consistency_features()` ([navigation_features.py](../telemetry_analysis/navigation_features.py))
+  - M3.4.1 `detect_navigation_anomalies()` ([anomaly_detector.py](../telemetry_analysis/anomaly_detector.py))
 
 ---
 
@@ -15,7 +15,7 @@
 
 `data/telemetry_m2_1.csv` is an **uncorrupted, schema-valid, 100%-expected-complete M2.1 capture** from a single continuous PX4 SITL session (`src_system=1`, `src_component=1`) spanning **`294.837 s`** (`78,705` MAVLink records). It demonstrates that the M2.1 collector hardening, 86-column `integrity_v2.1` schema, host monotonic clock tracking, `boot_us` clock-domain tagging, GPS vs. fused position alignment, and rule-based anomaly detector work cleanly end-to-end with **zero consistency anomalies**.
 
-However, **`data/telemetry_m2_1.csv` is NOT suitable as an airborne normal-flight baseline**. Kinematic and heartbeat inspection confirms that the vehicle remained **stationary on the ground** throughout the entire capture (`LOCAL_POSITION_NED` XY excursion `~0.10 m`, `gpos_relative_altitude_m` in `[-0.013, 0.080] m`, `gps_velocity_mps <= 0.08 m/s`, constant `hb_base_mode=29` / `hb_system_status=0`). Accordingly, this file serves as a **static/idle pipeline & sensor-noise diagnostic capture**, while airborne baseline modeling requires three independent flight captures under the M3.5 experiment protocol ([M3_5_normal_baseline_protocol.md](file:///home/sejal/NAVGUARD/docs/M3_5_normal_baseline_protocol.md)).
+However, **`data/telemetry_m2_1.csv` is NOT suitable as an airborne normal-flight baseline**. Kinematic and heartbeat inspection confirms that the vehicle remained **stationary on the ground** throughout the entire capture (`LOCAL_POSITION_NED` XY excursion `~0.10 m`, `gpos_relative_altitude_m` in `[-0.013, 0.080] m`, `gps_velocity_mps <= 0.08 m/s`, constant `hb_base_mode=29` / `hb_system_status=0`). Accordingly, this file serves as a **static/idle pipeline & sensor-noise diagnostic capture**, while airborne baseline modeling requires three independent flight captures under the M3.5 experiment protocol ([M3_5_normal_baseline_protocol.md](../docs/M3_5_normal_baseline_protocol.md)).
 
 ---
 
@@ -85,7 +85,7 @@ However, **`data/telemetry_m2_1.csv` is NOT suitable as an airborne normal-fligh
 
 - **All 14 `HIGHRES_IMU` fields populated `100.0%` (`14,739 / 14,739`):**
   `accel_{x,y,z}_mps2`, `gyro_{x,y,z}_rad_s`, `mag_{x,y,z}_gauss`, `abs_pressure_hpa`, `diff_pressure_hpa`, `pressure_alt_m`, `temperature_c`, `imu_fields_updated`.
-- **Observed `imu_fields_updated` bitmasks:** `[63, 511, 6719, 7167]` (all expected lower sensor masks active; partial updates vs. cached values—per [M3_3_1_clock_domain_design.md](file:///home/sejal/NAVGUARD/docs/M3_3_1_clock_domain_design.md), magnetometer/barometer fields can repeat cached sensor readings between lower-rate hardware updates).
+- **Observed `imu_fields_updated` bitmasks:** `[63, 511, 6719, 7167]` (all expected lower sensor masks active; partial updates vs. cached values—per [M3_3_1_clock_domain_design.md](../docs/M3_3_1_clock_domain_design.md), magnetometer/barometer fields can repeat cached sensor readings between lower-rate hardware updates).
 
 ### 5.3 Attitude (`ATTITUDE`, `29,478` rows)
 

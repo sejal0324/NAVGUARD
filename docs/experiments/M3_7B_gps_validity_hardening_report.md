@@ -2,22 +2,22 @@
 
 - **Target Issue:** Discrepancy discovered in Stage B `sitl_gps_wrong` (`fix_type = 2`) where PX4 EKF2 rejected GNSS fusion and `SYS_STATUS` marked GPS unhealthy while NAVGUARD previously classified all `541` fault samples as `consistent` with `0` anomaly events.
 - **Primary Modules Updated:**
-  - [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py)
-  - [`telemetry_analysis/applicability.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/applicability.py)
-  - [`telemetry_analysis/quality_analyzer.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/quality_analyzer.py)
-  - [`telemetry_analysis/alignment.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/alignment.py)
-  - [`telemetry_analysis/navigation_features.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/navigation_features.py)
-  - [`telemetry_analysis/multisensor_features.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_features.py)
-  - [`telemetry_analysis/anomaly_detector.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/anomaly_detector.py)
-- **Regression Suite Added:** [`tests/test_gps_validity_hardening.py`](file:///home/sejal/NAVGUARD/tests/test_gps_validity_hardening.py)
+  - [`telemetry_collector.py`](../../telemetry_collector.py)
+  - [`telemetry_analysis/applicability.py`](../../telemetry_analysis/applicability.py)
+  - [`telemetry_analysis/quality_analyzer.py`](../../telemetry_analysis/quality_analyzer.py)
+  - [`telemetry_analysis/alignment.py`](../../telemetry_analysis/alignment.py)
+  - [`telemetry_analysis/navigation_features.py`](../../telemetry_analysis/navigation_features.py)
+  - [`telemetry_analysis/multisensor_features.py`](../../telemetry_analysis/multisensor_features.py)
+  - [`telemetry_analysis/anomaly_detector.py`](../../telemetry_analysis/anomaly_detector.py)
+- **Regression Suite Added:** [`tests/test_gps_validity_hardening.py`](../../tests/test_gps_validity_hardening.py)
 - **Protected Data Guarantee:** Zero datasets regenerated, rewritten, or altered; `integrity_v2.1` 86-column CSV schema preserved cleanly.
 
 ---
 
 ## 1. Root Cause
 
-1. [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py#L149-L157) defines `is_gps_position_valid()` as `fix_type >= GPS_FIX_TYPE_2D_FIX (2)` to reflect MAVLink's minimal geometric fix presence.
-2. Downstream [`navigation_features.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/navigation_features.py) treated `fix_type >= 2` / `gps_position_valid == True` as sufficient for 3D navigation consistency and did **not** align or inspect `SYS_STATUS` (`sys_sensors_health`/`present`/`enabled`) or `ESTIMATOR_STATUS` (`est_flags`).
+1. [`telemetry_collector.py`](../../telemetry_collector.py#L149-L157) defines `is_gps_position_valid()` as `fix_type >= GPS_FIX_TYPE_2D_FIX (2)` to reflect MAVLink's minimal geometric fix presence.
+2. Downstream [`navigation_features.py`](../../telemetry_analysis/navigation_features.py) treated `fix_type >= 2` / `gps_position_valid == True` as sufficient for 3D navigation consistency and did **not** align or inspect `SYS_STATUS` (`sys_sensors_health`/`present`/`enabled`) or `ESTIMATOR_STATUS` (`est_flags`).
 3. Consequently, during Stage B `sitl_gps_wrong` (PX4 `SYS_FAIL_GPS_WRG = 2`), PX4 downgraded `GPS_RAW_INT.gps_fix_type` from `3` to `2`, failed `lib/gnss/gnss_checks.cpp` (`CHECK_FIX: fix_type < 3`), dropped EKF2 GNSS fusion (`est_flags`: `959 -> 933 -> 165`), and marked `SYS_STATUS` GPS health bit `32` clear—yet M3.3.3 emitted `consistent: 1372` and M3.4.1 emitted `0` events.
 
 ---
@@ -36,7 +36,7 @@ Instead of overloading one Boolean (`gps_position_valid`) to mean geometric pres
 ### Updated `consistency_indicator` & Anomaly Rules
 
 - `consistency_indicator` now distinguishes: `consistent`, `divergent`, `insufficient_gps_fix`, `invalid_gps_fix`, `gps_health_degraded` / `divergent_gps_health_degraded`, `gnss_fusion_unavailable` / `divergent_gnss_fusion_unavailable`, `consistent_health_or_fusion_stale`, `consistent_health_unknown`, `consistent_low_gps_quality` / `divergent_low_gps_quality`, `consistent_unverified_accuracy` / `divergent_unverified_accuracy`, `consistent_unverified_quality` / `divergent_unverified_quality`, `invalid_coordinates`, and `unmatched_fused_position`.
-- [`anomaly_detector.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/anomaly_detector.py) adds distinct explainable events (zero spoofing labels, causal per-source/per-session boundaries, and sustained thresholds):
+- [`anomaly_detector.py`](../../telemetry_analysis/anomaly_detector.py) adds distinct explainable events (zero spoofing labels, causal per-source/per-session boundaries, and sustained thresholds):
   - `NAV_GPS_INSUFFICIENT_FIX` (`warning`, `data_quality`)
   - `NAV_GPS_SENSOR_UNHEALTHY` (`warning` / `high` sustained, `data_quality`)
   - `NAV_GNSS_FUSION_UNAVAILABLE` (`warning` / `high` sustained, `navigation_consistency`)
@@ -48,7 +48,7 @@ Instead of overloading one Boolean (`gps_position_valid`) to mean geometric pres
 ## 3. Schema Compatibility Decision
 
 - **Preserved `integrity_v2.1` (86 columns) unchanged.** No new collector CSV schema version was needed because `integrity_v2.1` already logs raw `gps_fix_type`, `gps_position_valid`, `gps_latitude_deg`, `gps_longitude_deg`, `sys_sensors_*`, and `est_flags`. Keeping `integrity_v2.1` ensures full compatibility with `Run01`, M3.7 Stage A, M3.7 Stage B, and `integrity_v2` / `legacy_v1` datasets without touching any historical CSVs.
-- Clarified docstrings in [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py#L149-L157) and [`applicability.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/applicability.py#L252-L280) so `gps_position_valid` is explicitly documented as raw MAVLink `fix_type >= 2` field applicability rather than 3D navigation usability or EKF health.
+- Clarified docstrings in [`telemetry_collector.py`](../../telemetry_collector.py#L149-L157) and [`applicability.py`](../../telemetry_analysis/applicability.py#L252-L280) so `gps_position_valid` is explicitly documented as raw MAVLink `fix_type >= 2` field applicability rather than 3D navigation usability or EKF health.
 
 ---
 
@@ -71,7 +71,7 @@ Additionally checked `data/telemetry.csv` (`legacy_v1`): reports `gps_health_sta
 
 ## 5. Regression Test Coverage & Verification
 
-- [`tests/test_gps_validity_hardening.py`](file:///home/sejal/NAVGUARD/tests/test_gps_validity_hardening.py): covers all 14 required test cases (`fix_type` `3/2/1/0`, invalid coordinates, healthy/unhealthy `SYS_STATUS`, missing/stale `SYS_STATUS`, EKF2 rejection/`gps_glitch` vs missing `ESTIMATOR_STATUS`, `legacy_v1`, mixed `30 Hz / 5 Hz / 1 Hz` rates, causal zero-future-leakage, exact `sitl_gps_wrong` synthetic transition + read-only verification on live `sitl_gps_wrong.csv`, and zero spoofing claims).
+- [`tests/test_gps_validity_hardening.py`](../../tests/test_gps_validity_hardening.py): covers all 14 required test cases (`fix_type` `3/2/1/0`, invalid coordinates, healthy/unhealthy `SYS_STATUS`, missing/stale `SYS_STATUS`, EKF2 rejection/`gps_glitch` vs missing `ESTIMATOR_STATUS`, `legacy_v1`, mixed `30 Hz / 5 Hz / 1 Hz` rates, causal zero-future-leakage, exact `sitl_gps_wrong` synthetic transition + read-only verification on live `sitl_gps_wrong.csv`, and zero spoofing claims).
 - Targeted GPS suites & full repository `pytest` suite passed cleanly after final edits (see latest command counts in milestone verification), alongside `git diff --check`, `git status --short`, and pre/post SHA-256 verification of all protected baseline and Stage A/B datasets.
 
 ---

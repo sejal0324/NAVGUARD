@@ -128,7 +128,9 @@ Fourteen fault experiments were generated from two independently collected norma
 | Communication | MAVLink, pymavlink |
 | Programming | Python 3.12 |
 | Data analysis | Pandas, NumPy |
-| Testing | pytest |
+| Backend | FastAPI, WebSockets |
+| Frontend | React, TypeScript, Three.js, Recharts |
+| Testing | pytest, Vitest |
 | Data storage | CSV, JSON |
 | Development environment | Ubuntu 24.04 |
 
@@ -150,12 +152,13 @@ NAVGUARD/
 │   ├── quality_analyzer.py
 │   ├── schema.py
 │   └── sitl_fault_experiments.py
+├── backend/            FastAPI service: datasets, analysis jobs, live telemetry
+├── frontend/           React and TypeScript app: replay, live view, diagnostics
 ├── tests/
 ├── docs/
 │   ├── experiments/
 │   └── milestone documentation
-├── data/
-│   └── telemetry and experiment datasets
+├── data/               Flight recordings (local only, not in Git)
 ├── mission_runner.py
 ├── telemetry_collector.py
 └── README.md
@@ -180,16 +183,36 @@ source .venv/bin/activate
 ### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-backend.txt -r requirements-dev.txt
 ```
 
 ### 4. Run the test suite
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
-### 5. Run the PX4 SITL simulation
+The recorded flights are not stored in Git. Tests that need them are skipped in a fresh clone; all other tests use synthetic data.
+
+### 5. Run the web app
+
+Start the API from the project root:
+
+```bash
+uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Then start the frontend in a second terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:5173.
+
+### 6. Run the PX4 SITL simulation
 
 After installing and configuring PX4 and Gazebo:
 
@@ -217,8 +240,6 @@ The current offline held-out validation milestone is complete, but full validati
 
 - Closed-loop armed PX4 SITL fault experiments.
 - Additional independent flight datasets.
-- Interactive telemetry replay and anomaly visualization.
-- Sensor evidence timelines and diagnostic dashboards.
 - Further validation under different flight conditions.
 
 ## 👩‍💻 Author

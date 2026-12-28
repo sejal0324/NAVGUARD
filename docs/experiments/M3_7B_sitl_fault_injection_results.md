@@ -1,8 +1,8 @@
 # NAVGUARD M3.7 (Stage B) — Disarmed PX4 SITL Fault-Injection Results & Stage A Comparison
 
-- **Protocol Reference:** [`docs/M3_7B_sitl_fault_injection_protocol.md`](file:///home/sejal/NAVGUARD/docs/M3_7B_sitl_fault_injection_protocol.md)
-- **Runner & Analyzer:** [`telemetry_analysis/sitl_fault_experiments.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/sitl_fault_experiments.py)
-- **Verification Suite:** [`tests/test_sitl_fault_experiments.py`](file:///home/sejal/NAVGUARD/tests/test_sitl_fault_experiments.py)
+- **Protocol Reference:** [`docs/M3_7B_sitl_fault_injection_protocol.md`](../../docs/M3_7B_sitl_fault_injection_protocol.md)
+- **Runner & Analyzer:** [`telemetry_analysis/sitl_fault_experiments.py`](../../telemetry_analysis/sitl_fault_experiments.py)
+- **Verification Suite:** [`tests/test_sitl_fault_experiments.py`](../../tests/test_sitl_fault_experiments.py)
 - **Execution Scope Completed:** **Disarmed Ground Experiments Only** (`vehicle_ever_armed = False`, `armed_heartbeat_count = 0` across all `5` runs). **Zero armed flights, zero persistent PX4 parameter writes, and zero PX4 source edits were performed.**
 
 ---
@@ -44,7 +44,7 @@ All 5 CSVs include every one of the 8 collector streams (`HEARTBEAT`, `SYS_STATU
 ### 3.2 `sitl_gps_wrong` (`gps wrong`, `SYS_FAIL_GPS_WRG = 2`)
 - **Sensor Quality vs Coordinates (`GPS_RAW_INT`):** Stream rate stayed **`30.04 Hz`** (`541` rows) with normal Gazebo position noise (`0.089 m N × 0.098 m E`) and velocity; ONLY `gps_fix_type` downgraded **`3 → 2`** (`2D Fix`).
 - **Estimator & System Response:** Identical EKF2 GNSS rejection sequence (`est_flags`: `959 → 933 → 165`; `est_pos_horiz_accuracy_m` median `0.15203 → 0.015567 m`). Unlike `gps off`, Commander emitted `STATUSTEXT` **`"Preflight: GPS fix too low"`** (×3) and immediately set `SYS_STATUS` `sys_sensors_health` `gps` **unhealthy (`0/90`)** alongside `xy_pos_ctrl` / `prearm_check` (`64` unhealthy).
-- **Critical NAVGUARD Gap Identified:** Because [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py#L147-L154) defines `is_gps_position_valid()` as `fix_type >= 2`, all `541` downgraded `2D Fix` samples stayed marked `gps_position_valid = True`, M3.3.3 emitted `consistent: 541` (median `0.031693 m`), and **M3.4.1 emitted `0` anomaly events** even while PX4 EKF2 completely rejected GNSS aiding!
+- **Critical NAVGUARD Gap Identified:** Because [`telemetry_collector.py`](../../telemetry_collector.py#L147-L154) defines `is_gps_position_valid()` as `fix_type >= 2`, all `541` downgraded `2D Fix` samples stayed marked `gps_position_valid = True`, M3.3.3 emitted `consistent: 541` (median `0.031693 m`), and **M3.4.1 emitted `0` anomaly events** even while PX4 EKF2 completely rejected GNSS aiding!
 - **Recovery (`15.008 s`):** `fix_type = 3` (`450/450`), `hlth_gps = 75/75` healthy, `est_flags = 959` (`14/15`).
 
 ### 3.3 `sitl_imu_accel_garbage` (`accel garbage`, `±1.0 m/s²` noise)

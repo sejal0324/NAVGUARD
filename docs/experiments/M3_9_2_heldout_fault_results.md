@@ -1,11 +1,11 @@
 # NAVGUARD M3.9.2 — Independent Held-Out Fault Evaluation Results
 
 - **Milestone:** M3.9.2 — Independent Held-Out Fault Validation of Frozen Detectors
-- **Protocol:** [M3_9_2_heldout_fault_validation_protocol.md](file:///home/sejal/NAVGUARD/docs/M3_9_2_heldout_fault_validation_protocol.md)
-- **Frozen Detectors Under Test:** `M3.4.1-v1` ([anomaly_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/anomaly_detector.py)), `M3.8-v1` ([multisensor_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_detector.py)) — zero rules or thresholds modified
+- **Protocol:** [M3_9_2_heldout_fault_validation_protocol.md](../../docs/M3_9_2_heldout_fault_validation_protocol.md)
+- **Frozen Detectors Under Test:** `M3.4.1-v1` ([anomaly_detector.py](../../telemetry_analysis/anomaly_detector.py)), `M3.8-v1` ([multisensor_detector.py](../../telemetry_analysis/multisensor_detector.py)) — zero rules or thresholds modified
 - **Held-Out Source Baselines:**
-  - `Run02` ([baseline_normal_run02_flight_20261207_final_retry.csv](file:///home/sejal/NAVGUARD/data/baseline_normal_run02_flight_20261207_final_retry.csv), SHA-256 `c08aac310edda89b66ba12ed09ea0f1d5ed046c41875653840c8f0fca28295a1`)
-  - `Run03` ([baseline_normal_run03_flight_20261207.csv](file:///home/sejal/NAVGUARD/data/baseline_normal_run03_flight_20261207.csv), SHA-256 `10178225d76e4baba1a77549ab4910ed661b80a51cce34a7cbdd3b7f698132fb`)
+  - `Run02` ([baseline_normal_run02_flight_20261207_final_retry.csv](../../data/baseline_normal_run02_flight_20261207_final_retry.csv), SHA-256 `c08aac310edda89b66ba12ed09ea0f1d5ed046c41875653840c8f0fca28295a1`)
+  - `Run03` ([baseline_normal_run03_flight_20261207.csv](../../data/baseline_normal_run03_flight_20261207.csv), SHA-256 `10178225d76e4baba1a77549ab4910ed661b80a51cce34a7cbdd3b7f698132fb`)
 
 > [!IMPORTANT]
 > **Partial Held-Out Generalization Confirmed; `m3_9_fully_validated = false`.**

@@ -1,9 +1,9 @@
 # NAVGUARD Backend — Phase 3A Background Analysis Job Infrastructure
 
-**Module:** [backend/jobs.py](file:///home/sejal/NAVGUARD/backend/jobs.py)  
-**Router:** [backend/routers/jobs.py](file:///home/sejal/NAVGUARD/backend/routers/jobs.py)  
-**Schemas:** [backend/schemas/jobs.py](file:///home/sejal/NAVGUARD/backend/schemas/jobs.py)  
-**Tests:** [tests/backend/test_jobs.py](file:///home/sejal/NAVGUARD/tests/backend/test_jobs.py)
+**Module:** [backend/jobs.py](../backend/jobs.py)  
+**Router:** [backend/routers/jobs.py](../backend/routers/jobs.py)  
+**Schemas:** [backend/schemas/jobs.py](../backend/schemas/jobs.py)  
+**Tests:** [tests/backend/test_jobs.py](../tests/backend/test_jobs.py)
 
 ---
 
@@ -26,7 +26,7 @@ POST /api/v1/jobs
 
 ### Progress Reporting Semantics
 - `progress` is `null` while queued.
-- While running, `progress` reports only genuine discrete pipeline stages (`current_stage`, `completed_stages`, `total_stages`) updated at actual stage boundaries inside [analysis_service.py](file:///home/sejal/NAVGUARD/backend/services/analysis_service.py).
+- While running, `progress` reports only genuine discrete pipeline stages (`current_stage`, `completed_stages`, `total_stages`) updated at actual stage boundaries inside [analysis_service.py](../backend/services/analysis_service.py).
 - **No synthetic progress percentages** (`0%..100%`) are fabricated because stage CPU durations vary non-linearly across CSV size and active rules.
 
 ### Cancellation Semantics
@@ -109,7 +109,7 @@ Response example (`running`):
 
 ## 3. Worker, Queue & Retention Configuration
 
-Configured in [backend/config.py](file:///home/sejal/NAVGUARD/backend/config.py):
+Configured in [backend/config.py](../backend/config.py):
 
 | Setting | Environment Variable | Default | Purpose |
 | --- | --- | ---: | --- |

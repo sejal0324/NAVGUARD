@@ -2,8 +2,8 @@
 
 - **Milestone:** M3.7 Stage B — PX4 SITL & Gazebo Sensor Fault-Injection Investigation
 - **Protocol Status:** Phase 1 & Phase 2 (Disarmed Ground Experiments Only) Complete (`5/5` verified clean recovery); Armed Flight Experiments Pending Separate Operator Approval
-- **Target Results Report:** [`docs/experiments/M3_7B_sitl_fault_injection_results.md`](file:///home/sejal/NAVGUARD/docs/experiments/M3_7B_sitl_fault_injection_results.md)
-- **Stage A Reference:** [`docs/M3_7_fault_injection_protocol.md`](file:///home/sejal/NAVGUARD/docs/M3_7_fault_injection_protocol.md) / [`M3_5_Run01_normal_flight_report.md`](file:///home/sejal/NAVGUARD/docs/experiments/M3_5_Run01_normal_flight_report.md)
+- **Target Results Report:** [`docs/experiments/M3_7B_sitl_fault_injection_results.md`](../docs/experiments/M3_7B_sitl_fault_injection_results.md)
+- **Stage A Reference:** [`docs/M3_7_fault_injection_protocol.md`](../docs/M3_7_fault_injection_protocol.md) / [`M3_5_Run01_normal_flight_report.md`](../docs/experiments/M3_5_Run01_normal_flight_report.md)
 
 ---
 
@@ -109,7 +109,7 @@ Inspected in `FailureInjectionManager.cpp`, `FailureTable.cpp`, `FailureInjectio
 4. Confirm vehicle is disarmed (`MAV_MODE_FLAG_SAFETY_ARMED == 0`) with healthy PX4 `HEARTBEAT`, `GPS_RAW_INT` (`fix_type >= 3`, `satellites_visible >= 8`, `hdop <= 2.0`), `ESTIMATOR_STATUS` ratios `<= 0.5`, and `SYS_STATUS` `PREARM_CHECK` passing.
 
 ### 4.2 Collected Telemetry & Metadata
-- **Collector:** Unmodified [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py) (`udpin:0.0.0.0:14540`, `integrity_v2.1`, 86 columns, 8 required streams: `HEARTBEAT`, `SYS_STATUS`, `GPS_RAW_INT`, `GLOBAL_POSITION_INT`, `ATTITUDE`, `LOCAL_POSITION_NED`, `HIGHRES_IMU`, `ESTIMATOR_STATUS`).
+- **Collector:** Unmodified [`telemetry_collector.py`](../telemetry_collector.py) (`udpin:0.0.0.0:14540`, `integrity_v2.1`, 86 columns, 8 required streams: `HEARTBEAT`, `SYS_STATUS`, `GPS_RAW_INT`, `GLOBAL_POSITION_INT`, `ATTITUDE`, `LOCAL_POSITION_NED`, `HIGHRES_IMU`, `ESTIMATOR_STATUS`).
 - **Companion Controller Metadata (`.meta.json`):** Records `experiment_id`, PX4 version & commit, Gazebo version, vehicle model, pre/post timestamps (UTC & monotonic), exact `MAV_CMD_INJECT_FAILURE` activation/deactivation timestamps & ACKs, expected vs observed effect, `STATUSTEXT` events, `EXTENDED_SYS_STATE` / armed state transitions, recovery verification, and SHA-256 digests.
 
 ---

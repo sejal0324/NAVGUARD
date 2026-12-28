@@ -1,8 +1,8 @@
 # NAVGUARD — M3.9 Experimental Evaluation & Generalization Results
 
-**Evaluation Framework:** [evaluation.py](file:///home/sejal/NAVGUARD/telemetry_analysis/evaluation.py)  
-**Evaluation Protocol:** [M3_9_evaluation_protocol.md](file:///home/sejal/NAVGUARD/docs/M3_9_evaluation_protocol.md)  
-**Test Suite:** [test_evaluation.py](file:///home/sejal/NAVGUARD/tests/test_evaluation.py)
+**Evaluation Framework:** [evaluation.py](../../telemetry_analysis/evaluation.py)  
+**Evaluation Protocol:** [M3_9_evaluation_protocol.md](../../docs/M3_9_evaluation_protocol.md)  
+**Test Suite:** [test_evaluation.py](../../tests/test_evaluation.py)
 
 > [!WARNING]
 > **Validation Status: Held-Out Normal Baselines & M3.9.2 Offline Held-Out Faults Complete (`0` False Positives); Closed-Loop Armed Fault Flights Pending (`m3_9_fully_validated = false`).**  
@@ -39,7 +39,7 @@
 | `m3_9_2_B1..B8` (`8` replications) | `held_out` | `injected_fault` | `airborne_flight` | Yes | `data/experiments/m3_9_2/` | Offline held-out independent-source replications on `Run02` & `Run03` |
 
 ### Four-Category Separated Results (M3.8-v1 vs. M3.4.1-v1)
-Full per-scenario breakdown and manifests are detailed in [M3_9_2_heldout_fault_results.md](file:///home/sejal/NAVGUARD/docs/experiments/M3_9_2_heldout_fault_results.md) and [M3_5_Run03_normal_flight_report.md](file:///home/sejal/NAVGUARD/docs/experiments/M3_5_Run03_normal_flight_report.md):
+Full per-scenario breakdown and manifests are detailed in [M3_9_2_heldout_fault_results.md](../../docs/experiments/M3_9_2_heldout_fault_results.md) and [M3_5_Run03_normal_flight_report.md](../../docs/experiments/M3_5_Run03_normal_flight_report.md):
 
 | Evaluation Category | Datasets | M3.8-v1 (`TP/FP/FN`, `F1` / Normal FP) | M3.4.1-v1 (`TP/FP/FN`, `F1` / Normal FP) |
 | --- | :---: | --- | --- |
@@ -105,7 +105,7 @@ Running `evaluate_robustness_suite()` stress-tested M3.8 across 6 controlled deg
 | `degraded_timestamp_ordering` | Non-monotonic host timestamp regression | `overall_status = insufficient_evidence`, `MS_QUAL_TIMESTAMP_DISCONTINUITY` | Pass |
 
 **Defect Discovered & Fixed (`test_trailing_stale_substream_freeze_detected`):**
-During the first M3.9 run (`task-1795`), `stale_telemetry_gap` failed because `_detect_group_f_system_and_quality` in [multisensor_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_detector.py) only inspected `fresh_rows.diff()`, missing a permanent sub-stream freeze that persists through session end (`t_max - last_fresh > max_mag_baro_stale_gap_s`). Per M3.9 defect handling rules, we added regression test `test_trailing_stale_substream_freeze_detected` in [test_multisensor_detector.py](file:///home/sejal/NAVGUARD/tests/test_multisensor_detector.py) (verified failing before the fix), then added trailing and leading stall checks without altering any calibration thresholds.
+During the first M3.9 run (`task-1795`), `stale_telemetry_gap` failed because `_detect_group_f_system_and_quality` in [multisensor_detector.py](../../telemetry_analysis/multisensor_detector.py) only inspected `fresh_rows.diff()`, missing a permanent sub-stream freeze that persists through session end (`t_max - last_fresh > max_mag_baro_stale_gap_s`). Per M3.9 defect handling rules, we added regression test `test_trailing_stale_substream_freeze_detected` in [test_multisensor_detector.py](../../tests/test_multisensor_detector.py) (verified failing before the fix), then added trailing and leading stall checks without altering any calibration thresholds.
 
 ---
 

@@ -1,10 +1,10 @@
 # NAVGUARD M3.9.2 — Independent Held-Out Fault Validation Protocol
 
 - **Milestone:** M3.9.2 — Independent Held-Out Fault Validation of Frozen Detectors
-- **Frozen Detectors Under Test:** `M3.4.1-v1` ([anomaly_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/anomaly_detector.py)), `M3.8-v1` ([multisensor_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_detector.py))
+- **Frozen Detectors Under Test:** `M3.4.1-v1` ([anomaly_detector.py](../telemetry_analysis/anomaly_detector.py)), `M3.8-v1` ([multisensor_detector.py](../telemetry_analysis/multisensor_detector.py))
 - **Source Held-Out Normal Flights:**
-  - `Run02` ([baseline_normal_run02_flight_20261207_final_retry.csv](file:///home/sejal/NAVGUARD/data/baseline_normal_run02_flight_20261207_final_retry.csv)): `93,356` rows, `349.731 s`, `10.0 m AGL`, `20 m` box, `5` laps, `5 s` corner hold (`ACCEPTED 20/20`).
-  - `Run03` ([baseline_normal_run03_flight_20261207.csv](file:///home/sejal/NAVGUARD/data/baseline_normal_run03_flight_20261207.csv)): `97,506` rows, `365.317 s`, `25.0 m AGL`, `45 m` box, `3` laps, `1 s` corner hold (`ACCEPTED 20/20`).
+  - `Run02` ([baseline_normal_run02_flight_20261207_final_retry.csv](../data/baseline_normal_run02_flight_20261207_final_retry.csv)): `93,356` rows, `349.731 s`, `10.0 m AGL`, `20 m` box, `5` laps, `5 s` corner hold (`ACCEPTED 20/20`).
+  - `Run03` ([baseline_normal_run03_flight_20261207.csv](../data/baseline_normal_run03_flight_20261207.csv)): `97,506` rows, `365.317 s`, `25.0 m AGL`, `45 m` box, `3` laps, `1 s` corner hold (`ACCEPTED 20/20`).
 - **Output Directory:** `data/experiments/m3_9_2/` (strictly separate from `data/experiments/m3_7/` and `data/experiments/m3_7b/`)
 
 ---
@@ -17,7 +17,7 @@ Can the frozen **M3.8** (`M3.8-v1`) explainable multi-sensor consistency detecto
 
 ## 2. Phase 1 Code Inspection Findings
 
-Direct inspection of [fault_injection.py](file:///home/sejal/NAVGUARD/telemetry_analysis/fault_injection.py), [multisensor_features.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_features.py), [multisensor_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_detector.py), and [evaluation.py](file:///home/sejal/NAVGUARD/telemetry_analysis/evaluation.py) established:
+Direct inspection of [fault_injection.py](../telemetry_analysis/fault_injection.py), [multisensor_features.py](../telemetry_analysis/multisensor_features.py), [multisensor_detector.py](../telemetry_analysis/multisensor_detector.py), and [evaluation.py](../telemetry_analysis/evaluation.py) established:
 
 1. **Existing Injectors (`8` types):** `fault_injection.py` implements `gps_constant_offset`, `gps_gradual_drift`, `gps_position_freeze`, `gps_missing_data`, `gps_invalid_measurement`, `imu_accel_bias`, `imu_accel_spike`, and `imu_gyro_bias`.
 2. **Missing Modalities:** Barometer (`baro_bias`, `baro_freeze`) and magnetometer (`mag_disturbance`) fault injectors do not yet exist and must be added cleanly using the existing schema/bitmask guards.

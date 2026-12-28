@@ -1,15 +1,15 @@
 # NAVGUARD M3.7 (Stage A) — Offline Telemetry Fault-Injection Protocol
 
 - **Milestone:** M3.7 Stage A — Controlled Offline Telemetry Fault Injection & Feature-Response Validation
-- **Framework Module:** [`telemetry_analysis/fault_injection.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/fault_injection.py)
-- **Verification Suite:** [`tests/test_fault_injection.py`](file:///home/sejal/NAVGUARD/tests/test_fault_injection.py)
-- **Results Report:** [`docs/experiments/M3_7_offline_fault_injection_results.md`](file:///home/sejal/NAVGUARD/docs/experiments/M3_7_offline_fault_injection_results.md)
+- **Framework Module:** [`telemetry_analysis/fault_injection.py`](../telemetry_analysis/fault_injection.py)
+- **Verification Suite:** [`tests/test_fault_injection.py`](../tests/test_fault_injection.py)
+- **Results Report:** [`docs/experiments/M3_7_offline_fault_injection_results.md`](../docs/experiments/M3_7_offline_fault_injection_results.md)
 
 ---
 
 ## 1. Experimental Objectives
 
-Evaluate how NAVGUARD's existing feature pipelines—**M3.6 Multi-Sensor Consistency Features** ([`multisensor_features.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_features.py)) and **M3.3.3 GPS-vs-Fused-Position Consistency Features** ([`navigation_features.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/navigation_features.py))—respond to controlled, reproducible, isolated telemetry faults injected offline into a validated normal flight.
+Evaluate how NAVGUARD's existing feature pipelines—**M3.6 Multi-Sensor Consistency Features** ([`multisensor_features.py`](../telemetry_analysis/multisensor_features.py)) and **M3.3.3 GPS-vs-Fused-Position Consistency Features** ([`navigation_features.py`](../telemetry_analysis/navigation_features.py))—respond to controlled, reproducible, isolated telemetry faults injected offline into a validated normal flight.
 
 This milestone focuses strictly on **fault injection, ground-truth provenance, and feature-response measurement**. Anomaly classification rules, event thresholds, and severity scoring belong to **M3.8**.
 
@@ -17,8 +17,8 @@ This milestone focuses strictly on **fault injection, ground-truth provenance, a
 
 ## 2. Dataset Provenance & Source Protection
 
-- **Immutable Control Source:** [`data/baseline_normal_run01_flight_20261207.csv`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.csv) (`124,576` records, `integrity_v2.1`, `466.60140374 s`, SHA-256 `9f0800f9a0bced54f13daad37535b7278b2324092f222c74eee736ea4071a730`).
-- **Companion Metadata:** [`data/baseline_normal_run01_flight_20261207.meta.json`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.meta.json) (`COMPLETED_NOMINAL`).
+- **Immutable Control Source:** [`data/baseline_normal_run01_flight_20261207.csv`](../data/baseline_normal_run01_flight_20261207.csv) (`124,576` records, `integrity_v2.1`, `466.60140374 s`, SHA-256 `9f0800f9a0bced54f13daad37535b7278b2324092f222c74eee736ea4071a730`).
+- **Companion Metadata:** [`data/baseline_normal_run01_flight_20261207.meta.json`](../data/baseline_normal_run01_flight_20261207.meta.json) (`COMPLETED_NOMINAL`).
 - **Immutability Safeguards:**
   - Source telemetry is loaded exclusively via read-only `load_telemetry_csv()`.
   - All perturbations mutate a deep DataFrame copy (`dataset.dataframe.copy(deep=True)`).

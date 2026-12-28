@@ -3,16 +3,16 @@
 - **Milestone:** M3.5 — Experiment Design and Normal Baseline
 - **Scope:** Reproducible collection, validation, and statistical characterization of **three independent normal-flight telemetry runs** in PX4 SITL (Gazebo Harmonic X500). Fault injection (e.g., GPS spoofing/jamming scenarios) is intentionally deferred to later milestones.
 - **Prerequisites & Related Documents:**
-  - Diagnostic baseline characterization: [M3_5_diagnostic_quality_and_sensor_report.md](file:///home/sejal/NAVGUARD/docs/M3_5_diagnostic_quality_and_sensor_report.md)
-  - Clock-domain design rules: [M3_3_1_clock_domain_design.md](file:///home/sejal/NAVGUARD/docs/M3_3_1_clock_domain_design.md)
-  - Collector implementation: [telemetry_collector.py](file:///home/sejal/NAVGUARD/telemetry_collector.py)
-  - Baseline validation & statistics module: [baseline_analyzer.py](file:///home/sejal/NAVGUARD/telemetry_analysis/baseline_analyzer.py)
+  - Diagnostic baseline characterization: [M3_5_diagnostic_quality_and_sensor_report.md](../docs/M3_5_diagnostic_quality_and_sensor_report.md)
+  - Clock-domain design rules: [M3_3_1_clock_domain_design.md](../docs/M3_3_1_clock_domain_design.md)
+  - Collector implementation: [telemetry_collector.py](../telemetry_collector.py)
+  - Baseline validation & statistics module: [baseline_analyzer.py](../telemetry_analysis/baseline_analyzer.py)
 
 ---
 
 ## 1. Protected Existing Files (Do Not Overwrite or Append)
 
-[`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py) opens `--output` in append mode (`"a"`) and defaults to `data/telemetry_v2.csv`. Never reuse an existing CSV path when recording a baseline flight, and never overwrite or append to:
+[`telemetry_collector.py`](../telemetry_collector.py) opens `--output` in append mode (`"a"`) and defaults to `data/telemetry_v2.csv`. Never reuse an existing CSV path when recording a baseline flight, and never overwrite or append to:
 
 - `data/telemetry.csv` (`legacy_v1`, 38 columns — protected inside `telemetry_collector.py`)
 - `data/telemetry_v2.csv` (`integrity_v2`, 85 columns — archival reference)
@@ -51,7 +51,7 @@ Recommended metadata fields per run:
 2. **EKF2 & GNSS Readiness:** Wait before arming until:
    - QGroundControl / PX4 console reports Ready to Fly / home position set (`ESTIMATOR_STATUS` converged, `gps_fix_type >= 3`, `satellites_visible >= 8`, typically `10` in X500 SITL).
    - No active preflight arm-check errors.
-3. **Host Collector Readiness:** Ensure host NTP/system clock is undisturbed and [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py) is launched inside `.venv` on `udpin:0.0.0.0:14540` targeting a non-existent `data/baseline_normal_run0X_YYYYMMDD.csv` path:
+3. **Host Collector Readiness:** Ensure host NTP/system clock is undisturbed and [`telemetry_collector.py`](../telemetry_collector.py) is launched inside `.venv` on `udpin:0.0.0.0:14540` targeting a non-existent `data/baseline_normal_run0X_YYYYMMDD.csv` path:
 
 ```bash
 .venv/bin/python telemetry_collector.py \
@@ -79,7 +79,7 @@ To avoid conflating stationary ground captures with flight telemetry while keepi
 | **4. Descent & disarm** | `25–35 s` | Descend smoothly at nominal rate to touchdown, wait for auto-disarm + `10 s` post-landing settle | Captures complete ground-flight-ground mission envelope cleanly |
 
 - **Total planned capture window:** `>= 180 s` (minimum programmatic threshold `120.0 s` airborne+mission capture) yielding `~45,000–65,000` MAVLink records at ~267 Hz (`~5,400+` `GPS_RAW_INT` rows at 30 Hz).
-- Stop [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py) cleanly with `Ctrl+C` (`SIGINT`) after disarm settle so `file.flush()` completes cleanly before exit.
+- Stop [`telemetry_collector.py`](../telemetry_collector.py) cleanly with `Ctrl+C` (`SIGINT`) after disarm settle so `file.flush()` completes cleanly before exit.
 
 ---
 
@@ -105,7 +105,7 @@ Note on expected `0%` optional fields in nominal X500 SITL:
 
 ## 6. Quantitative Acceptance & Rejection Criteria
 
-Enforced programmatically via `BaselineAcceptanceCriteria` in [baseline_analyzer.py](file:///home/sejal/NAVGUARD/telemetry_analysis/baseline_analyzer.py):
+Enforced programmatically via `BaselineAcceptanceCriteria` in [baseline_analyzer.py](../telemetry_analysis/baseline_analyzer.py):
 
 ### A. Mandatory Acceptance Checks (Must ALL Pass)
 
@@ -139,7 +139,7 @@ Any run violating any criterion above is marked **`REJECTED`** with explicit `re
 - Missing any required MAVLink message type or `< 100%` expected field completeness
 - Any `navigation_consistency` anomaly event under M3.4.1
 - Missing/invalid `received_mono_ns` ordering or multi-session discontinuity
-- **Static / ground-only captures** (such as [`data/telemetry_m2_1.csv`](file:///home/sejal/NAVGUARD/data/telemetry_m2_1.csv), which fails all three airborne kinematic gates and is automatically rejected as a flight baseline)
+- **Static / ground-only captures** (such as [`data/telemetry_m2_1.csv`](../data/telemetry_m2_1.csv), which fails all three airborne kinematic gates and is automatically rejected as a flight baseline)
 
 ---
 
@@ -168,9 +168,9 @@ print(aggregate.to_json())
 
 | Run | Status | Dataset / Artifact | Notes |
 |---|---|---|---|
-| **Run01** | **ACCEPTED** | [`baseline_normal_run01_flight_20261207.csv`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.csv) / [`.meta.json`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.meta.json) | `20/20` checks passed (`124,576` records, `466.601403 s`, `15.101 m` climb, `42.7778 m` horizontal span, `5.224 m/s` peak speed, `0` anomalies, `COMPLETED_NOMINAL`). See [M3_5_Run01_normal_flight_report.md](file:///home/sejal/NAVGUARD/docs/experiments/M3_5_Run01_normal_flight_report.md). |
-| **Run02** | **PENDING** | `data/baseline_normal_run02_flight_YYYYMMDD.csv` (TBD) | Collect using [`mission_runner.py`](file:///home/sejal/NAVGUARD/mission_runner.py) and unique non-existent CSV/metadata paths under the exact same Section 3–6 protocol. |
-| **Run03** | **PENDING** | `data/baseline_normal_run03_flight_YYYYMMDD.csv` (TBD) | Collect using [`mission_runner.py`](file:///home/sejal/NAVGUARD/mission_runner.py) and unique non-existent CSV/metadata paths under the exact same Section 3–6 protocol. |
+| **Run01** | **ACCEPTED** | [`baseline_normal_run01_flight_20261207.csv`](../data/baseline_normal_run01_flight_20261207.csv) / [`.meta.json`](../data/baseline_normal_run01_flight_20261207.meta.json) | `20/20` checks passed (`124,576` records, `466.601403 s`, `15.101 m` climb, `42.7778 m` horizontal span, `5.224 m/s` peak speed, `0` anomalies, `COMPLETED_NOMINAL`). See [M3_5_Run01_normal_flight_report.md](../docs/experiments/M3_5_Run01_normal_flight_report.md). |
+| **Run02** | **PENDING** | `data/baseline_normal_run02_flight_YYYYMMDD.csv` (TBD) | Collect using [`mission_runner.py`](../mission_runner.py) and unique non-existent CSV/metadata paths under the exact same Section 3–6 protocol. |
+| **Run03** | **PENDING** | `data/baseline_normal_run03_flight_YYYYMMDD.csv` (TBD) | Collect using [`mission_runner.py`](../mission_runner.py) and unique non-existent CSV/metadata paths under the exact same Section 3–6 protocol. |
 
 Excluded static ground diagnostic capture (never aggregate with flight baselines):
 - `data/baseline_normal_run01_20261207.csv` / `.meta.json`: 44.25-min disarmed ground capture (`mode = "preflight-only"`, `REJECTED` by airborne criteria).

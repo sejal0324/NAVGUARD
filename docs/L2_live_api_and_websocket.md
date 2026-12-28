@@ -9,8 +9,8 @@
 
 NAVGUARD Live Monitoring is **strictly passive and read-only**:
 
-- `MavlinkLiveReceiver` ([backend/live/receiver.py](file:///home/sejal/NAVGUARD/backend/live/receiver.py)) only calls `recv_match(...)` and `close()` on the MAVLink connection and never accesses `conn.mav` or any transmission methods.
-- `LiveMavlinkConfig` ([backend/live/config.py](file:///home/sejal/NAVGUARD/backend/live/config.py)) enforces `read_only=True` and restricts endpoints to passive/read prefixes (`udpin:`, `udp:`, `tcp:`, `tcpin:`), rejecting `udpout:` links.
+- `MavlinkLiveReceiver` ([backend/live/receiver.py](../backend/live/receiver.py)) only calls `recv_match(...)` and `close()` on the MAVLink connection and never accesses `conn.mav` or any transmission methods.
+- `LiveMavlinkConfig` ([backend/live/config.py](../backend/live/config.py)) enforces `read_only=True` and restricts endpoints to passive/read prefixes (`udpin:`, `udp:`, `tcp:`, `tcpin:`), rejecting `udpout:` links.
 - No ARM/DISARM, TAKEOFF/LAND, mission upload/modification, parameter writes (`PARAM_SET`), flight-mode changes, RC overrides, or actuator commands exist anywhere in `backend/live/` or `backend/routers/live.py`.
 - `telemetry_collector.py`, `mission_runner.py`, `telemetry_analysis/`, and historical CSV datasets under `data/` remain completely isolated and unmodified.
 

@@ -1,6 +1,6 @@
 # NAVGUARD M3.7 (Stage A) — Offline Fault-Injection Experiment Results
 
-- **Source Baseline Control:** [`data/baseline_normal_run01_flight_20261207.csv`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.csv) (`124,576` records, `integrity_v2.1`)
+- **Source Baseline Control:** [`data/baseline_normal_run01_flight_20261207.csv`](../../data/baseline_normal_run01_flight_20261207.csv) (`124,576` records, `integrity_v2.1`)
 - **Pre-Experiment Source SHA-256:** `9f0800f9a0bced54f13daad37535b7278b2324092f222c74eee736ea4071a730`
 - **Post-Experiment Source SHA-256:** `9f0800f9a0bced54f13daad37535b7278b2324092f222c74eee736ea4071a730` *(verified unchanged)*
 - **Control Feature Baseline:**

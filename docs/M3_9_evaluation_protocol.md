@@ -1,14 +1,14 @@
 # NAVGUARD — M3.9 Experimental Evaluation & Generalization Protocol
 
-**Evaluation Engine:** [evaluation.py](file:///home/sejal/NAVGUARD/telemetry_analysis/evaluation.py)  
-**Test Suite:** [test_evaluation.py](file:///home/sejal/NAVGUARD/tests/test_evaluation.py)  
-**Experimental Report:** [M3_9_evaluation_results.md](file:///home/sejal/NAVGUARD/docs/experiments/M3_9_evaluation_results.md)
+**Evaluation Engine:** [evaluation.py](../telemetry_analysis/evaluation.py)  
+**Test Suite:** [test_evaluation.py](../tests/test_evaluation.py)  
+**Experimental Report:** [M3_9_evaluation_results.md](../docs/experiments/M3_9_evaluation_results.md)
 
 ---
 
 ## 1. Purpose & Methodological Principles
 
-M3.9 establishes a deterministic, non-inflating evaluation protocol for comparing **M3.4.1** ([anomaly_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/anomaly_detector.py)) and **M3.8** ([multisensor_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_detector.py)) without re-implementing detection logic or presenting development-set numbers as independent generalization proof.
+M3.9 establishes a deterministic, non-inflating evaluation protocol for comparing **M3.4.1** ([anomaly_detector.py](../telemetry_analysis/anomaly_detector.py)) and **M3.8** ([multisensor_detector.py](../telemetry_analysis/multisensor_detector.py)) without re-implementing detection logic or presenting development-set numbers as independent generalization proof.
 
 Core rules enforced by code (`EvaluationConfig`, `build_default_dataset_registry()`):
 1. **Calibration / Development / Held-Out Separation:** Run01 (`data/baseline_normal_run01_flight_20261207.csv`) was used to inspect empirical quantiles and calibrate M3.8 thresholds; Stage A (`A..H`) perturbations derive directly from Run01; Stage B (`sitl_*`) disarmed runs were inspected during M3.8 development. All 13 active datasets are strictly tagged `split="calibration"` or `split="development"` and **never** reported as held-out validation.
@@ -68,7 +68,7 @@ Both M3.4.1 `AnomalyEvent`s and M3.8 `CorrelatedDiagnostic`s are converted into 
 ## 5. Held-Out Validation Collection Plan (Run02, Run03 & Independent Faults)
 
 When explicitly authorized by the operator in future live PX4 SITL testing:
-1. **Run02 & Run03 Normal Baselines:** Execute the M3.5 [`mission_runner.py`](file:///home/sejal/NAVGUARD/mission_runner.py) profile under **independent seeded/profiled trajectories** (varying cruise altitudes e.g. `12 m` / `20 m` AGL, different waypoint headings/speeds, longer hover/turn segments, no fault injection), validate 20/20 acceptance with `evaluate_baseline_run()`, and evaluate M3.8 **strictly once without changing `MultiSensorDetectorConfig` thresholds**.
+1. **Run02 & Run03 Normal Baselines:** Execute the M3.5 [`mission_runner.py`](../mission_runner.py) profile under **independent seeded/profiled trajectories** (varying cruise altitudes e.g. `12 m` / `20 m` AGL, different waypoint headings/speeds, longer hover/turn segments, no fault injection), validate 20/20 acceptance with `evaluate_baseline_run()`, and evaluate M3.8 **strictly once without changing `MultiSensorDetectorConfig` thresholds**.
 2. **Held-Out Fault Scenarios:** Generate new Stage A injections from Run02/Run03 (including combined multi-sensor scenarios such as simultaneous GPS + baro/mag faults) plus supervised Stage B armed SITL `gps_loss`, `gps_wrong`, `gps_stuck` (where vehicle motion reveals frozen GPS innovation growth), and safe `accel`/`gyro` `garbage` tests (never IMU `off`/`stuck` while armed).
 
 ---

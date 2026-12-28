@@ -1,10 +1,10 @@
 # NAVGUARD Backend — Phase 3B M3.9 Evaluation API
 
-**Router:** [backend/routers/evaluation.py](file:///home/sejal/NAVGUARD/backend/routers/evaluation.py)  
-**Service:** [backend/services/evaluation_service.py](file:///home/sejal/NAVGUARD/backend/services/evaluation_service.py)  
-**Schemas:** [backend/schemas/evaluation.py](file:///home/sejal/NAVGUARD/backend/schemas/evaluation.py)  
-**Tests:** [tests/backend/test_evaluation_endpoints.py](file:///home/sejal/NAVGUARD/tests/backend/test_evaluation_endpoints.py)  
-**Underlying Engine:** [telemetry_analysis/evaluation.py](file:///home/sejal/NAVGUARD/telemetry_analysis/evaluation.py) (`M3.9` / `M3.9.2`, unmodified)
+**Router:** [backend/routers/evaluation.py](../backend/routers/evaluation.py)  
+**Service:** [backend/services/evaluation_service.py](../backend/services/evaluation_service.py)  
+**Schemas:** [backend/schemas/evaluation.py](../backend/schemas/evaluation.py)  
+**Tests:** [tests/backend/test_evaluation_endpoints.py](../tests/backend/test_evaluation_endpoints.py)  
+**Underlying Engine:** [telemetry_analysis/evaluation.py](../telemetry_analysis/evaluation.py) (`M3.9` / `M3.9.2`, unmodified)
 
 ---
 

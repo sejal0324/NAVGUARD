@@ -1,8 +1,8 @@
 # NAVGUARD — M3.8 Unified Explainable Multi-Sensor Anomaly Detection Design
 
-**Module:** [multisensor_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_detector.py)  
-**Test Suite:** [test_multisensor_detector.py](file:///home/sejal/NAVGUARD/tests/test_multisensor_detector.py)  
-**Empirical Evaluation:** [M3_8_multisensor_detection_results.md](file:///home/sejal/NAVGUARD/docs/experiments/M3_8_multisensor_detection_results.md)
+**Module:** [multisensor_detector.py](../telemetry_analysis/multisensor_detector.py)  
+**Test Suite:** [test_multisensor_detector.py](../tests/test_multisensor_detector.py)  
+**Empirical Evaluation:** [M3_8_multisensor_detection_results.md](../docs/experiments/M3_8_multisensor_detection_results.md)
 
 ---
 

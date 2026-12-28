@@ -3,9 +3,9 @@
 - **Milestone:** M3.5 — Experiment Design and Normal Baseline
 - **Run ID:** `baseline_normal_run01_flight_20261207`
 - **Acceptance Verdict (`evaluate_baseline_run()`):** **`ACCEPTED`** (**`20 / 20`** baseline acceptance checks passed, `rejection_reasons = []`)
-- **Accepted Normal-Flight Dataset:** [`data/baseline_normal_run01_flight_20261207.csv`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.csv) (`33M`, SHA-256 `9f0800f9a0bced54f13daad37535b7278b2324092f222c74eee736ea4071a730`)
-- **Mission Metadata Sidecar:** [`data/baseline_normal_run01_flight_20261207.meta.json`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.meta.json) (`7.8K`, SHA-256 `8a539a80bc324ddbb09937bd19a989f8fab9f4e26cadfe1cc1176f680f0dd449`)
-- **Pre-Flight Diagnostic Sidecar:** [`data/baseline_normal_run01_flight_20261207.preflight.meta.json`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.preflight.meta.json)
+- **Accepted Normal-Flight Dataset:** [`data/baseline_normal_run01_flight_20261207.csv`](../../data/baseline_normal_run01_flight_20261207.csv) (`33M`, SHA-256 `9f0800f9a0bced54f13daad37535b7278b2324092f222c74eee736ea4071a730`)
+- **Mission Metadata Sidecar:** [`data/baseline_normal_run01_flight_20261207.meta.json`](../../data/baseline_normal_run01_flight_20261207.meta.json) (`7.8K`, SHA-256 `8a539a80bc324ddbb09937bd19a989f8fab9f4e26cadfe1cc1176f680f0dd449`)
+- **Pre-Flight Diagnostic Sidecar:** [`data/baseline_normal_run01_flight_20261207.preflight.meta.json`](../../data/baseline_normal_run01_flight_20261207.preflight.meta.json)
 
 ---
 
@@ -16,8 +16,8 @@ Establish the first validated, closed-loop airborne normal-flight baseline run (
 
 ### Experimental Setup (PX4 SITL, Gazebo, MAVLink)
 - **Simulator & Airframe:** PX4 SITL (`gz_x500`) coupled with Gazebo Harmonic default world (`default.sdf`), no fault injection, calm default simulation physics.
-- **MAVLink Telemetry Collector:** [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py) listening passively on `udpin:0.0.0.0:14540` (MAVLink 2.0, `src_system=1, src_component=1`) writing schema `integrity_v2.1` (`86` columns) to [`baseline_normal_run01_flight_20261207.csv`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.csv).
-- **Supervised Mission Runner:** [`mission_runner.py`](file:///home/sejal/NAVGUARD/mission_runner.py) operating over `udpout:127.0.0.1:18570` as GCS (`sysid=255, compid=190`) in `--mode execute`, verifying all 7 preflight gates before upload and again after explicit operator `ARM` confirmation while maintaining 1 Hz GCS heartbeats.
+- **MAVLink Telemetry Collector:** [`telemetry_collector.py`](../../telemetry_collector.py) listening passively on `udpin:0.0.0.0:14540` (MAVLink 2.0, `src_system=1, src_component=1`) writing schema `integrity_v2.1` (`86` columns) to [`baseline_normal_run01_flight_20261207.csv`](../../data/baseline_normal_run01_flight_20261207.csv).
+- **Supervised Mission Runner:** [`mission_runner.py`](../../mission_runner.py) operating over `udpout:127.0.0.1:18570` as GCS (`sysid=255, compid=190`) in `--mode execute`, verifying all 7 preflight gates before upload and again after explicit operator `ARM` confirmation while maintaining 1 Hz GCS heartbeats.
 
 ---
 
@@ -43,7 +43,7 @@ Reference home (`HOME_POSITION`): latitude `47.3979711 deg`, longitude `8.546163
 
 ## 3. Dataset Integrity, Duration & Required Streams
 
-Validated read-only via [`load_telemetry_csv()`](file:///home/sejal/NAVGUARD/telemetry_analysis/loader.py) and [`analyze_telemetry_quality()`](file:///home/sejal/NAVGUARD/telemetry_analysis/quality_analyzer.py):
+Validated read-only via [`load_telemetry_csv()`](../../telemetry_analysis/loader.py) and [`analyze_telemetry_quality()`](../../telemetry_analysis/quality_analyzer.py):
 
 - **Total records:** **`124,576`**
 - **Duration:** **`466.601403` seconds** (`466.60140374 s` on `received_mono_ns`; `466.601403 s` UTC span `2026-12-07T09:33:48.644063+00:00` to `2026-12-07T09:41:35.245466+00:00`)
@@ -112,7 +112,7 @@ Validated read-only via [`load_telemetry_csv()`](file:///home/sejal/NAVGUARD/tel
 
 ## 5. Landing and Disarm Evidence
 
-Confirmed consistently across MAVLink telemetry and [`baseline_normal_run01_flight_20261207.meta.json`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.meta.json):
+Confirmed consistently across MAVLink telemetry and [`baseline_normal_run01_flight_20261207.meta.json`](../../data/baseline_normal_run01_flight_20261207.meta.json):
 
 - **PX4 `STATUSTEXT` flight events:**
   - `09:36:09.959249Z`: `"Armed by external command"`

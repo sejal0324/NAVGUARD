@@ -1,15 +1,15 @@
 # NAVGUARD M3.5 — Standalone PX4 SITL Mission Runner Safety & Run 01 Guide
 
-- **Module:** [`mission_runner.py`](file:///home/sejal/NAVGUARD/mission_runner.py)
-- **Unit Tests:** [`tests/test_mission_runner.py`](file:///home/sejal/NAVGUARD/tests/test_mission_runner.py)
-- **Experiment Protocol:** [`docs/M3_5_normal_baseline_protocol.md`](file:///home/sejal/NAVGUARD/docs/M3_5_normal_baseline_protocol.md)
-- **Status:** Mock-tested offline (`25/25` unit tests) and **live-validated on supervised PX4 SITL Run 01** ([`M3_5_Run01_normal_flight_report.md`](file:///home/sejal/NAVGUARD/docs/experiments/M3_5_Run01_normal_flight_report.md) — `COMPLETED_NOMINAL`, `20/20` baseline checks `ACCEPTED`). Live Run 02 and Run 03 remain pending.
+- **Module:** [`mission_runner.py`](../mission_runner.py)
+- **Unit Tests:** [`tests/test_mission_runner.py`](../tests/test_mission_runner.py)
+- **Experiment Protocol:** [`docs/M3_5_normal_baseline_protocol.md`](../docs/M3_5_normal_baseline_protocol.md)
+- **Status:** Mock-tested offline (`25/25` unit tests) and **live-validated on supervised PX4 SITL Run 01** ([`M3_5_Run01_normal_flight_report.md`](../docs/experiments/M3_5_Run01_normal_flight_report.md) — `COMPLETED_NOMINAL`, `20/20` baseline checks `ACCEPTED`). Live Run 02 and Run 03 remain pending.
 
 ---
 
 ## 1. Architecture & Separation from Collector
 
-[`mission_runner.py`](file:///home/sejal/NAVGUARD/mission_runner.py) operates strictly as a **MAVLink 2.0 Ground Control Station (`src_sys=255`, `src_comp=190`)** against PX4's GCS UDP interface (`udpout:127.0.0.1:18570`), completely separate from [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py), which passively logs onboard streams on `udpin:0.0.0.0:14540`.
+[`mission_runner.py`](../mission_runner.py) operates strictly as a **MAVLink 2.0 Ground Control Station (`src_sys=255`, `src_comp=190`)** against PX4's GCS UDP interface (`udpout:127.0.0.1:18570`), completely separate from [`telemetry_collector.py`](../telemetry_collector.py), which passively logs onboard streams on `udpin:0.0.0.0:14540`.
 
 - **No PX4 parameter writes:** The runner never sends `PARAM_SET` or alters `NAV_DLL_ACT`, `COM_RC_IN_MODE`, `MPC_XY_CRUISE`, or failsafe settings.
 - **No dataset overwrites:** The runner never writes CSV rows, verifies upfront that `--meta-output` does not already exist, and writes `.meta.json` diagnostics cleanly even across preflight/cancel/abort paths.
@@ -65,7 +65,7 @@ Verified directly against [`PX4-Autopilot`](file:///home/sejal/PX4-Autopilot) (c
 
 ## 4. Tested vs. Untested Behavior (Honest Scope)
 
-- **Tested (Mocked MAVLink Connections in [`tests/test_mission_runner.py`](file:///home/sejal/NAVGUARD/tests/test_mission_runner.py)):**
+- **Tested (Mocked MAVLink Connections in [`tests/test_mission_runner.py`](../tests/test_mission_runner.py)):**
   - Offline `dry-run` geometry, upfront metadata overwrite block, `preflight-only` gate checks (including missing HDOP/`h_acc`), stale/wrong-source/wrong-mission-type ACK filtering, 0.35 s slow operator confirmation with continuous concurrent GCS heartbeats, 1,200-packet multi-batch queue draining, bounded overload termination (refusing arming under sustained backlog), post-confirm degraded-GPS block, `MISSION_START` denial without arming, `ARM` denial with verified `AUTO.LOITER` revert, late `ARM` / uncertain state after failed `LOITER` revert entering `RTL` recovery without socket close, live recovery timeout requiring operator intervention while maintaining heartbeats, `ARM` timeout while armed and uncertain, `RTL -> LAND` fallback, comms-loss non-verified honesty, dropped `MISSION_ITEM_REACHED` completion fallback, operator cancel, in-flight `Ctrl+C`, and CLI exit codes.
 - **Not Yet Tested Live in PX4 SITL (`gz_x500`):**
   - Actual UDP connection/telemetry rates on `udpout:127.0.0.1:18570`, live PX4 acceptance of the 20-item `MISSION_ITEM_INT` upload + `MISSION_START` + `ARM`, physical Gazebo flight trajectory/duration, and `baseline_analyzer.py` validation on Run 01 telemetry.

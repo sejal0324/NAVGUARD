@@ -3,8 +3,8 @@
 - **Milestone:** M3.6 — Explainable Multi-Sensor Consistency Feature Engineering
 - **Core Research Question:** *"Can explainable multi-sensor consistency analysis identify navigation anomalies that are not apparent from GPS-versus-fused-position comparison alone?"*
 - **Prerequisite Gate:** Completion and independent acceptance of M3.5 normal baseline runs (`Run01` **`ACCEPTED`**; `Run02` & `Run03` **`PENDING`**). Final feature thresholds must wait until `Run01`–`Run03` are aggregated without weakening M3.5 gates.
-- **Governing Codebase:** Read-only architecture grounded in [`schema.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/schema.py) (`integrity_v2.1`), [`loader.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/loader.py), [`alignment.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/alignment.py), [`navigation_features.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/navigation_features.py), and [`anomaly_detector.py`](file:///home/sejal/NAVGUARD/telemetry_analysis/anomaly_detector.py).
-- **Evidence Base:** Direct empirical telemetry inspection of accepted Run01 ([`baseline_normal_run01_flight_20261207.csv`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.csv), `124,576` records). No M3.6 code is implemented in this document.
+- **Governing Codebase:** Read-only architecture grounded in [`schema.py`](../telemetry_analysis/schema.py) (`integrity_v2.1`), [`loader.py`](../telemetry_analysis/loader.py), [`alignment.py`](../telemetry_analysis/alignment.py), [`navigation_features.py`](../telemetry_analysis/navigation_features.py), and [`anomaly_detector.py`](../telemetry_analysis/anomaly_detector.py).
+- **Evidence Base:** Direct empirical telemetry inspection of accepted Run01 ([`baseline_normal_run01_flight_20261207.csv`](../data/baseline_normal_run01_flight_20261207.csv), `124,576` records). No M3.6 code is implemented in this document.
 
 ---
 
@@ -75,7 +75,7 @@ All M3.6 outputs distinguish **Evidence Tier**: `[Direct Physical Sensor]` vs `[
 ## 3. Alignment, Clock-Domain Handling, Masking & Outputs
 
 ### 3.1 Alignment & Clock Domains (M3.3.1 / M3.3.2 Reused)
-- **Host alignment reference:** Align strictly on `received_mono_ns` (or opt-in `received_at_utc` fallback for `legacy_v1`, marked `is_degraded_clock=True`) via [`align_reference_stream()`](file:///home/sejal/NAVGUARD/telemetry_analysis/alignment.py) within each `(src_system, src_component, alignment_session_id)`.
+- **Host alignment reference:** Align strictly on `received_mono_ns` (or opt-in `received_at_utc` fallback for `legacy_v1`, marked `is_degraded_clock=True`) via [`align_reference_stream()`](../telemetry_analysis/alignment.py) within each `(src_system, src_component, alignment_session_id)`.
 - **Dual reference views (no unnecessary downsampling of 50 Hz IMU dynamics):**
   1. **IMU-rate stream (`HIGHRES_IMU` ~50 Hz reference)** aligned backward-asof to `ATTITUDE` (tolerance `100–250 ms`), `GLOBAL_POSITION_INT` (`250 ms`), and `HEARTBEAT`/`ESTIMATOR_STATUS` (`2.0 s`) for G1/G2 high-rate kinematics.
   2. **GPS-rate stream (`GPS_RAW_INT` ~31.25 Hz reference)** aligned backward-asof to `GLOBAL_POSITION_INT`, `LOCAL_POSITION_NED`, `ATTITUDE`, `HIGHRES_IMU` (`250 ms`), and `ESTIMATOR_STATUS`/`SYS_STATUS`/`HEARTBEAT` (`2.0 s`) for G3/G4/G5 cross-domain comparison.
@@ -132,4 +132,4 @@ All M3.6 outputs distinguish **Evidence Tier**: `[Direct Physical Sensor]` vs `[
 5. **Unavailable / Constant Field Handling & `legacy_v1` Degradation:** Missing columns in `legacy_v1` (`est_*`, `imu_fields_updated`) cleanly mark features `UNAVAILABLE` without crashing or zero-imputing.
 6. **Estimator Coupled-Evidence Tagging & `PREARM_CHECK` Armed Immunity:** `est_flags` decoder catches `GPS_GLITCH` (`1024`), `ACCEL_ERROR` (`2048`), and `CONST_POS_MODE` while airborne (`128`), and ignores normal `PREARM_CHECK == 0` when `HEARTBEAT` reports armed.
 7. **Synthetic Divergence Tests (GPS-consistent vs. IMU/Baro-divergent Anomaly):** Synthetic test case where `GPS_RAW_INT` and `GLOBAL_POSITION_INT` move smoothly together (passing M3.3.3/M3.4.1 GPS-vs-GPOS residuals) while IMU horizontal acceleration or fresh baro altitude disagrees, testing the core M3.6 research question cleanly without modifying M3.4.1 baseline behavior.
-8. **`Run01` Accepted Flight Integration Smoke Test:** Verify bounded Run01 summary distributions and `0` unavailable-field crashes on [`baseline_normal_run01_flight_20261207.csv`](file:///home/sejal/NAVGUARD/data/baseline_normal_run01_flight_20261207.csv) (or skipped/light slice if keeping fast unit suite bounds).
+8. **`Run01` Accepted Flight Integration Smoke Test:** Verify bounded Run01 summary distributions and `0` unavailable-field crashes on [`baseline_normal_run01_flight_20261207.csv`](../data/baseline_normal_run01_flight_20261207.csv) (or skipped/light slice if keeping fast unit suite bounds).

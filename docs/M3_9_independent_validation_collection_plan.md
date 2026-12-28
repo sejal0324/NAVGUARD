@@ -2,15 +2,15 @@
 
 - **Milestone:** M3.9 — Rigorous Experimental Evaluation and Generalization (Planning Deliverable Only)
 - **Execution Status:** **PLAN READY — NO LIVE FLIGHTS, ARMING, FAULT INJECTIONS, OR PX4 CHANGES PERFORMED**
-- **Prerequisite Baseline:** [M3_5_Run01_normal_flight_report.md](file:///home/sejal/NAVGUARD/docs/experiments/M3_5_Run01_normal_flight_report.md) (`Run01` `ACCEPTED` 20/20 calibration baseline)
-- **Evaluation Protocol & Framework:** [M3_9_evaluation_protocol.md](file:///home/sejal/NAVGUARD/docs/M3_9_evaluation_protocol.md) / [evaluation.py](file:///home/sejal/NAVGUARD/telemetry_analysis/evaluation.py)
-- **Frozen Detector Under Test:** [multisensor_detector.py](file:///home/sejal/NAVGUARD/telemetry_analysis/multisensor_detector.py) (`detector_version = "M3.8-v1"`)
+- **Prerequisite Baseline:** [M3_5_Run01_normal_flight_report.md](../docs/experiments/M3_5_Run01_normal_flight_report.md) (`Run01` `ACCEPTED` 20/20 calibration baseline)
+- **Evaluation Protocol & Framework:** [M3_9_evaluation_protocol.md](../docs/M3_9_evaluation_protocol.md) / [evaluation.py](../telemetry_analysis/evaluation.py)
+- **Frozen Detector Under Test:** [multisensor_detector.py](../telemetry_analysis/multisensor_detector.py) (`detector_version = "M3.8-v1"`)
 
 ---
 
 ## 1. Purpose & Configuration Freeze Commitment
 
-M3.9 development evaluation ([M3_9_evaluation_results.md](file:///home/sejal/NAVGUARD/docs/experiments/M3_9_evaluation_results.md)) established `m3_9_fully_validated = false` because:
+M3.9 development evaluation ([M3_9_evaluation_results.md](../docs/experiments/M3_9_evaluation_results.md)) established `m3_9_fully_validated = false` because:
 1. `Run01` (`baseline_normal_run01_flight_20261207.csv`) was used directly to calibrate M3.8 empirical thresholds.
 2. M3.7 Stage A (`m3_7_A..H`) derives offline from `Run01` rather than independent flights.
 3. M3.7 Stage B (`sitl_*`) consists of disarmed ground captures inspected during M3.8 development.
@@ -25,8 +25,8 @@ M3.9 development evaluation ([M3_9_evaluation_results.md](file:///home/sejal/NAV
 ## 2. Inspected Infrastructure & Safety Architecture Summary
 
 ### A. Normal-Flight Orchestration (`mission_runner.py` & M3.5 Protocol)
-Verified directly against [`mission_runner.py`](file:///home/sejal/NAVGUARD/mission_runner.py) and [`M3_5_normal_baseline_protocol.md`](file:///home/sejal/NAVGUARD/docs/M3_5_normal_baseline_protocol.md):
-- **Role separation:** `mission_runner.py` connects strictly as MAVLink 2.0 GCS (`sysid=255`, `compid=190`) on `udpout:127.0.0.1:18570`; passive [`telemetry_collector.py`](file:///home/sejal/NAVGUARD/telemetry_collector.py) records onboard streams independently on `udpin:0.0.0.0:14540`.
+Verified directly against [`mission_runner.py`](../mission_runner.py) and [`M3_5_normal_baseline_protocol.md`](../docs/M3_5_normal_baseline_protocol.md):
+- **Role separation:** `mission_runner.py` connects strictly as MAVLink 2.0 GCS (`sysid=255`, `compid=190`) on `udpout:127.0.0.1:18570`; passive [`telemetry_collector.py`](../telemetry_collector.py) records onboard streams independently on `udpin:0.0.0.0:14540`.
 - **Zero PX4 parameter mutation:** `mission_runner.py` never writes `PARAM_SET` or alters PX4 safety parameters.
 - **No dataset overwrites:** Refuses to run if `--meta-output` exists; `telemetry_collector.py` opens `--output` in append mode (`"a"`), so every run requires a brand-new, non-existent file path.
 - **7 Mandatory Preflight Gates (`evaluate_preflight_state`):**
